@@ -60,6 +60,7 @@ export function useListener(onCommand: (command: Command) => void) {
     const { signal } = controller;
     try {
       const apiKey = await getApiKey();
+      // TODO use alertMissingKey(), don't silently fail 
       if (!(await granted.current) || !apiKey || signal.aborted) {
         return;
       }

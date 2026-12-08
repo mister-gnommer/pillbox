@@ -29,6 +29,7 @@ export function useReader() {
   const { playing } = useAudioPlayerStatus(player);
   const [loading, setLoading] = useState(false);
   // Counted from the event: the status state can batch a didJustFinish:true away before it renders.
+  // TODO use callback as in useListner
   const [finishes, setFinishes] = useState(0);
   useEventListener(player, "playbackStatusUpdate", (status) => {
     if (status.didJustFinish) {
